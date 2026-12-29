@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cuddzy Tales Social sign-in</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.6 "Segoe UI",system-ui,sans-serif;background:light-dark(#fff,#17131a);color:light-dark(#1c161d,#f3edf2)}
+main{max-width:440px;padding:24px}
+h1{font:700 30px/1.2 Georgia,serif;margin:0 0 10px}
+a{display:inline-block;margin-top:8px;padding:11px 22px;border-radius:8px;background:#a3123f;color:#fff;text-decoration:none}
+a[hidden]{display:none}
+</style></head><body><main>
+<h1 id="t">Going back to Admin</h1>
+<p id="p">This page only passes your sign-in back to the Cuddzy Tales Admin app on this computer. It saves nothing.</p>
+<a id="go" hidden>Go back to Admin</a>
+<script>
+// Always the Admin app on this same computer, never an address taken from the link.
+const from = new URLSearchParams(location.search), to = new URLSearchParams();
+for (const k of ['state', 'code']) if (from.get(k)) to.set(k, from.get(k));
+history.replaceState(null, '', location.pathname);
+if (to.get('state')) {
+  const url = 'http://localhost:8765/oauth/meta/callback?' + to, go = document.getElementById('go');
+  go.href = url;
+  setTimeout(() => { go.hidden = false; }, 3000);
+  location.replace(url);
+} else {
+  document.getElementById('t').textContent = 'Nothing to pass on';
+  document.getElementById('p').textContent = 'Open the Admin app and press Connect to start a sign-in.';
+}
+</script>
+</main></body></html>
