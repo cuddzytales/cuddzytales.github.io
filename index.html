@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cuddzy Tales</title>
+<meta name="description" content="Cuddzy Tales is a video production and digital marketing agency in Cuddalore. Reels, brand videos, VFX, motion graphics and AI-powered content.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5a0a24">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta+Malar:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#35051a;--wine:#5a0a24;--red:#b5143c;--hot:#e3264f;--sun:#ffd21f;--milk:#fff6ec;--ink:#2a0413}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--wine);color:var(--milk);font:17px/1.55 "Mukta Malar",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:Anton,Impact,"Mukta Malar",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(38px,4.6vw,66px)}
+h2{font-size:clamp(32px,4.2vw,54px)}
+h3{font-size:25px}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+svg{display:block;max-width:100%}
+button,a.btn{font:600 17px/1 "Mukta Malar",system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s}
+button:active,a.btn:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.yes{background:var(--sun);color:var(--ink)}
+.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.lead{font-size:19px;margin-top:16px}
+
+/* header */
+header{position:sticky;top:0;z-index:9;background:var(--wine);padding:8px max(4vw,16px)}
+header .in{display:flex;align-items:center;gap:24px;max-width:none}
+header nav{margin-left:auto;display:flex;gap:26px}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{color:var(--sun)}
+.logo{display:block;flex:none}
+.logo svg{width:126px;height:auto;overflow:visible}
+footer .logo svg{width:170px}
+header .btn{min-height:44px;padding:0 18px}
+.roll{position:relative}
+#rollbtn{min-height:44px;padding:0 12px;background:#00000040;color:var(--milk);border-radius:10px}
+#cells{display:flex;gap:4px}
+#cells i{width:15px;height:22px;border-radius:3px;background:#ffffff26;transition:background .4s,transform .4s}
+#cells i.on{background:var(--sun);transform:translateY(-2px)}
+#rollbox{position:absolute;right:0;top:54px;width:270px;background:var(--milk);color:var(--ink);border-radius:14px;padding:18px 20px;box-shadow:0 12px 40px #0008}
+#rollbox ul{list-style:none;padding:0;margin:8px 0 0}
+#rollbox li{padding:7px 0 7px 30px;position:relative}
+#rollbox li::before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border-radius:4px;border:2px solid currentColor}
+#rollbox li.on::before{background:var(--sun)}
+#toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translate(-50%,90px);background:var(--milk);color:var(--ink);font-weight:600;border-radius:99px;padding:12px 22px;width:max-content;max-width:92vw;transition:transform .35s,visibility .35s;visibility:hidden;text-align:center}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+.conf{position:fixed;inset:0;z-index:69;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:11px;height:18px;animation:fall 3s cubic-bezier(.3,.2,.7,1) both}
+@keyframes fall{to{transform:translate(var(--d),108vh) rotate(var(--r))}}
+#iris{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:60;pointer-events:none}
+
+/* studio */
+.hero{position:relative;background:#7a1a2c}
+.stage{position:absolute;inset:0;overflow:hidden}
+#gl{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.stage.flat{background:radial-gradient(circle at 72% 45%,#ff8a3c,var(--red) 30%,var(--wine) 75%)}
+.stage.flat #gl{display:none}
+.panel{position:relative;pointer-events:none;min-height:min(840px,calc(100vh - 88px));display:flex;align-items:center;padding:26px max(4vw,16px)}
+.panel>div{pointer-events:auto;width:min(520px,100%);background:#2a0413eb;border-radius:22px;padding:26px}
+.panel h1{font-size:clamp(32px,3.5vw,46px)}
+.panel p{margin-top:8px}
+.two{display:flex;flex-wrap:wrap;gap:0 22px}
+.panel fieldset{margin:14px 0 0}
+.panel legend,.panel label{font-weight:800;margin-bottom:6px;display:block}
+.panel .pick{gap:6px}
+.panel .pick button{padding:0 11px}
+#bname{width:100%;height:52px;border:0;border-radius:12px;padding:0 16px;font:600 18px "Mukta Malar",sans-serif;background:var(--milk);color:var(--ink)}
+#bname::placeholder{color:#7d5a62}
+#action{width:100%;min-height:60px;margin-top:18px;font-size:21px;font-weight:800}
+#action::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--hot);animation:rec 1.1s infinite alternate}
+@keyframes rec{to{opacity:.25}}
+.hint{position:absolute;right:max(4vw,16px);bottom:18px;background:#2a0413c9;border-radius:99px;padding:8px 16px;font-size:15px;pointer-events:none}
+
+/* while the ad is playing */
+body.filming{overflow:hidden}
+.film .stage{position:fixed;z-index:50}
+.film .hint{display:none}
+.filmui{display:none}
+.film .filmui{display:block}
+.filmui::before,.filmui::after{content:"";position:absolute;left:0;right:0;height:clamp(54px,10vh,104px);background:#000;animation:bar .5s both;pointer-events:none}
+.filmui::before{top:0}.filmui::after{bottom:0}
+@keyframes bar{from{transform:scaleY(0)}}
+.top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:6px 16px;height:clamp(54px,10vh,104px)}
+.top span{margin-right:auto;font-weight:600;display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums}
+.top span::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--hot);animation:rec .7s infinite alternate}
+.top button{min-height:44px;background:#ffffff24;color:#fff;padding:0 16px}
+#board{position:absolute;z-index:3;left:50%;top:50%;width:min(430px,82vw);margin:-120px 0 0 calc(min(430px,82vw)/-2);background:#1b0a11;border-radius:4px 4px 14px 14px;padding:26px 24px;transform:translateY(100vh) rotate(8deg);transition:transform .42s cubic-bezier(.2,1.2,.4,1)}
+#board.in{transform:none}
+#board::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:44px;border-radius:6px;background:repeating-linear-gradient(115deg,var(--milk) 0 34px,var(--red) 34px 68px);transform-origin:8px 100%;transform:rotate(-19deg);transition:transform .1s ease-in}
+#board.shut::before{transform:none}
+#board b{display:block;font:400 clamp(30px,6vw,46px)/1.15 Anton,"Mukta Malar",sans-serif;color:var(--sun);overflow-wrap:anywhere}
+#endcard{position:absolute;z-index:3;left:50%;bottom:clamp(66px,12vh,124px);transform:translateX(-50%);width:min(720px,92vw);background:#2a0413f0;border-radius:20px;padding:20px 24px;text-align:center;animation:rise .5s both}
+#endcard[hidden]{display:none}
+@keyframes rise{from{transform:translate(-50%,60px);opacity:0}}
+#endcard p{margin:0 auto 14px;font-size:18px}
+#endcard .acts{margin:0;justify-content:center}
+
+/* drone */
+.dronesec{background:var(--ink);padding-top:clamp(56px,8vw,112px)}
+.dronesec .in{padding:0 max(5vw,18px)}
+.dronebox{position:relative;height:min(78vh,760px);min-height:440px;overflow:hidden;background:#d9573f}
+#sky{display:block;width:100%;height:100%;touch-action:pan-y}
+.fly #sky{touch-action:none;cursor:none}
+.dcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(640px,92%)}
+.dcard[hidden]{display:none}
+#dstart p{margin-top:12px;font-weight:600;background:#2a0413c9;border-radius:99px;padding:6px 18px;display:inline-block}
+#dgo{display:flex;margin:0 auto;min-height:76px;padding:0 44px;font-size:26px;font-weight:800}
+.dend{background:#2a0413f2;border-radius:22px;padding:24px;max-height:94%;overflow:auto}
+.dend .acts{justify-content:center;margin-top:18px}
+#dstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:14px}
+#dstrip canvas{width:100%;display:block;border:4px solid var(--milk);border-bottom-width:14px;border-radius:3px}
+#dstrip canvas:nth-child(odd){transform:rotate(-2deg)}#dstrip canvas:nth-child(even){transform:rotate(1.6deg)}
+.hud{position:absolute;inset:0 0 auto;display:none;align-items:center;padding:14px 18px;pointer-events:none}
+.fly .hud{display:flex}
+.hud span{font:400 30px Anton,sans-serif;margin-right:auto;text-shadow:0 2px 10px #2a0413}
+.hud button{pointer-events:auto;min-height:44px;background:#2a0413c9;color:#fff}
+.hud i{position:absolute;left:0;right:0;top:0;height:6px;background:#2a041366}
+.hud i b{display:block;height:100%;background:var(--sun);transform-origin:0 0;transform:scaleX(0)}
+.dronebox::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.dronebox.flash::after{animation:fl .38s}
+@keyframes fl{from{opacity:.85}}
+
+/* sound */
+.soundsec{background:#25093a;padding:clamp(56px,8vw,112px) max(5vw,18px)}
+#street{display:block;width:100%;height:auto;border-radius:18px;user-select:none;-webkit-user-select:none}
+.tapme{cursor:pointer}
+.tapme *{transform-box:view-box}
+.hit .swing{animation:swing 1.1s}@keyframes swing{20%{transform:rotate(20deg)}50%{transform:rotate(-14deg)}80%{transform:rotate(7deg)}}
+.hit .shake{animation:shk .3s}@keyframes shk{25%{transform:translate(4px,-3px)}75%{transform:translate(-4px,2px)}}
+.lamp{opacity:0}.hit .lamp{animation:lp .4s}@keyframes lp{from{opacity:.75}}
+.hit .hopp{animation:hp .3s}@keyframes hp{40%{transform:translateY(-20px)}}
+.notes{opacity:0}.hit .notes{animation:nt .5s}@keyframes nt{from{opacity:1}}
+.stream{stroke-dasharray:40;stroke-dashoffset:40}.hit .stream{animation:strm .5s}@keyframes strm{40%,70%{stroke-dashoffset:0}}
+.hit .stick{animation:stk .2s;transform-origin:400px 384px}@keyframes stk{40%{transform:rotate(-26deg)}}
+.hit .beat{animation:bt .2s}@keyframes bt{40%{transform:translateY(-8px)}}
+.hit .cheer{animation:hp .35s}
+.drops{opacity:0}.hit .drops{animation:drp .6s linear}@keyframes drp{from{opacity:1;transform:translateY(-40px)}to{opacity:0;transform:translateY(90px)}}
+.zap{opacity:.25}.hit .zap{animation:zp .5s}@keyframes zp{0%,40%{opacity:1}20%{opacity:.2}}
+#street:has(#s-thunder.hit) #bolt{animation:blt .5s}@keyframes blt{0%,30%{opacity:.75}15%{opacity:.1}}
+.pads{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
+.pads button{border-radius:12px;padding:0 6px;min-height:58px;background:var(--k);color:#1d0722;font-size:15px;line-height:1.15}
+.pads .hit{animation:pd .22s}@keyframes pd{40%{transform:translateY(5px) scale(.94);filter:brightness(1.35)}}
+.lanes{position:relative;margin-top:14px;background:#14041f;border-radius:12px;padding:10px 0;overflow:hidden}
+.lanes div{display:grid;grid-template-columns:repeat(32,minmax(0,1fr))}
+.lanes div i{height:9px;margin:2px 1.5px;border-radius:3px;background:#ffffff10}
+.lanes div i.on{background:var(--k)}
+#needle{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--sun)}
+.soundsec .acts{align-items:center}
+
+/* poster */
+.postersec{background:var(--hot)}
+.postersec .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;align-items:center}
+.pwrap{perspective:1100px;justify-self:center;width:min(430px,100%)}
+#poster{display:block;width:100%;height:auto;border-radius:6px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s;box-shadow:0 26px 60px #35051a99}
+#poster.turn{animation:trn .6s}@keyframes trn{from{transform:rotateY(90deg)}}
+.postersec fieldset{margin:20px 0 0}
+.postersec legend,.postersec fieldset label{font-weight:800;margin-bottom:8px;display:block}
+.postersec .pick button{background:#35051a59}
+.postersec .pick button[aria-pressed=true]{background:var(--sun)}
+#pname{width:100%;height:52px;border:0;border-radius:12px;padding:0 16px;font:600 18px "Mukta Malar",sans-serif;background:var(--milk);color:var(--ink)}
+#pname::placeholder{color:#7d5a62}
+#selfie{position:absolute;width:1px;height:1px;opacity:0}
+#selfie:focus-visible{outline:none}label.btn:has(+#selfie:focus-visible){outline:3px solid var(--sun);outline-offset:3px}
+label.btn{font:600 17px/1 "Mukta Malar",system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center}
+#pnote{margin-top:14px;font-weight:600}
+@media(max-width:820px){.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.postersec .in{grid-template-columns:minmax(0,1fr)}#street{max-width:none;margin:0 calc(-1*max(5vw,18px));width:calc(100% + 2*max(5vw,18px));border-radius:0}.dronebox{height:72vh}#cells{gap:2px}#cells i{width:7px!important}}
+
+/* particles */
+.smash{background:var(--ink);padding:clamp(56px,8vw,112px) max(5vw,18px)}
+#dust{display:block;width:100%;height:clamp(250px,44vw,520px);touch-action:pan-y;cursor:crosshair}
+.smash .acts{align-items:center}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tw{animation:tw 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes tw{from{transform:scale(.3) rotate(0)}to{transform:scale(1.15) rotate(45deg)}}
+.bob{animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(6px) rotate(1.5deg)}}
+
+@media(max-width:1120px){
+ .stage{position:relative;height:46vh;min-height:300px}
+ .film .stage{height:auto}
+ .panel{min-height:0;padding:0}
+ .panel>div{width:100%;border-radius:22px 22px 0 0;margin-top:-22px;background:#2a0413;padding:22px 18px 28px}
+ .hint{bottom:34px}
+}
+@media(max-width:600px){
+ .logo svg{width:92px}
+ header .in{gap:10px}
+ header .roll{margin-left:auto}
+ #cells i{width:11px}
+ #rollbox{right:-90px}
+}
+@media(min-width:601px) and (max-width:820px){header .roll{margin-left:auto}}
+
+/* grade */
+.grade{background:var(--milk);color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 60px;align-items:end;margin-bottom:34px}
+.screen{position:relative;border-radius:18px;overflow:hidden;background:#222;--x:52%}
+.screen svg{width:100%;height:auto}
+.raw{filter:grayscale(.85) contrast(.62) brightness(1.18)}
+.fin{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--sun);pointer-events:none}
+.bar::before{content:"";position:absolute;left:50%;top:0;width:34px;height:30px;transform:translateX(-50%);background:var(--sun);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.bar::after{content:"◂ ▸";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:800 16px/1 sans-serif}
+.screen input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.screen:has(input:focus-visible){outline:4px solid var(--hot);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}
+.steam{animation:st 3s ease-in-out infinite alternate}
+@keyframes st{from{transform:translateY(8px);opacity:.35}to{transform:translateY(-12px);opacity:.85}}
+.pour{stroke-dasharray:26 10;animation:po .5s linear infinite}
+@keyframes po{to{stroke-dashoffset:-36}}
+
+/* services */
+.make{background:var(--deep)}
+.reel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:38px}
+.reel article{transition:transform .2s;grid-column:span 2;border-radius:18px;overflow:hidden;background:var(--c);color:var(--t);display:flex;flex-direction:column}
+.reel article:nth-child(1),.reel article:nth-child(6){grid-column:span 3}
+.reel article:nth-child(2),.reel article:nth-child(5){grid-column:span 3}
+.reel article:nth-child(3),.reel article:nth-child(4){grid-column:span 3}
+.reel svg{width:100%;height:210px;padding-top:16px}
+.reel div{padding:4px 24px 26px}
+.reel p{margin-top:8px}
+.up{animation:up 2.8s cubic-bezier(.7,0,.3,1) infinite alternate}
+@keyframes up{0%,20%{transform:translateY(0)}80%,100%{transform:translateY(-128px)}}
+.clap{transform-origin:112px 78px;animation:cl 2.4s infinite}
+@keyframes cl{0%,55%,100%{transform:rotate(-20deg)}64%,85%{transform:rotate(0)}}
+.solid{animation:so 3.4s ease-in-out infinite alternate}
+@keyframes so{0%,25%{clip-path:inset(100% 0 0 0)}80%,100%{clip-path:inset(0)}}
+.hop{animation:hop 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.28s)}
+@keyframes hop{from{transform:translateY(20px)}to{transform:translateY(-20px)}}
+.draw{stroke-dasharray:1;animation:dr 3.6s ease-in-out infinite alternate}
+@keyframes dr{0%,10%{stroke-dashoffset:1}80%,100%{stroke-dashoffset:0}}
+.grow{transform-origin:0 160px;animation:gr 2.6s cubic-bezier(.3,1.5,.5,1) infinite alternate;animation-delay:calc(var(--i)*.12s)}
+@keyframes gr{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+
+/* timeline */
+.cut{background:var(--red)}
+.tl{position:relative;margin-top:38px;background:var(--deep);border-radius:18px;padding:44px 0 18px;overflow:hidden}
+.ticks{position:absolute;inset:0 0 auto;height:28px;background:repeating-linear-gradient(90deg,#ffffff70 0 1px,transparent 1px 2.5%);clip-path:inset(12px 0 0)}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:52px;margin-bottom:8px}
+.track i{border-radius:8px;margin:0 3px;background:var(--k);transition:filter .3s}
+#head{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--sun);will-change:transform}
+#head::before{content:"";position:absolute;left:-11px;top:0;width:25px;height:24px;background:var(--sun);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:26px 0 0;padding:0;list-style:none}
+.steps li{padding-top:14px;border-top:4px solid #ffffff45;transition:border-color .3s}
+.steps li.on{border-color:var(--sun)}
+.steps p{margin-top:8px}
+
+/* film strip */
+.film{background:var(--ink);padding:40px 0;overflow:hidden}
+.film h2{padding:0 max(5vw,18px);max-width:1330px;margin:0 auto 26px;font-size:clamp(26px,3vw,36px)}
+.strip{display:flex;width:max-content;animation:run 46s linear infinite}
+.strip:hover{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.strip ul{display:flex;margin:0;padding:22px 0;list-style:none;background:radial-gradient(circle,transparent 0,transparent 0),repeating-linear-gradient(90deg,var(--milk) 0 14px,transparent 14px 30px) 0 6px/100% 9px repeat-x,repeating-linear-gradient(90deg,var(--milk) 0 14px,transparent 14px 30px) 0 calc(100% - 6px)/100% 9px repeat-x,#120108}
+.strip li{font:400 25px/1 Anton,Impact,sans-serif;width:240px;height:118px;margin-right:12px;border-radius:8px;display:flex;align-items:end;padding:16px;background:var(--k);color:var(--t)}
+
+/* trust */
+.trust{background:var(--milk);color:var(--ink)}
+.facts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+dl{margin:28px 0 0}
+dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid #2a041322}
+dt{font-weight:800}dd{margin:0}
+#open{font-weight:800;color:#a10f35}
+.town{border-radius:18px;overflow:hidden}
+
+/* slate */
+.call{background:var(--sun);color:var(--ink)}
+.call .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.num{display:block;font:400 clamp(38px,5vw,62px)/1.1 Anton,Impact,sans-serif;text-decoration:none;margin:20px 0 6px}
+.dark{background:var(--ink);color:var(--milk)}
+.slate{background:var(--ink);color:var(--milk);border-radius:6px 6px 18px 18px;padding:24px;margin-top:62px;position:relative}
+.slate .arm{position:absolute;min-height:0;padding:0;left:0;right:0;bottom:calc(100% - 2px);height:42px;border-radius:6px;background:repeating-linear-gradient(115deg,var(--milk) 0 34px,var(--red) 34px 68px);transform-origin:8px 100%;transform:rotate(-5deg);transition:transform .16s cubic-bezier(.6,0,1,1)}
+.slate .arm.shut{transform:none}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:800;padding:0;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding:0 16px;background:#ffffff1c;color:inherit;font-size:16px}
+.pick button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#msg{background:#ffffff14;border-radius:10px;padding:14px 16px;margin-bottom:16px;max-width:none;user-select:all}
+footer{background:var(--ink);padding:34px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}
+footer p{margin-right:auto}
+
+@media(max-width:820px){
+ header nav{display:none}
+ .head,.facts,.call .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .reel article:nth-child(n){grid-column:1/-1}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dl div{grid-template-columns:92px minmax(0,1fr)}
+ .track{height:38px}
+ .bar::after{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.strip{width:auto;overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d1450"/><stop offset=".55" stop-color="#f2603c"/><stop offset="1" stop-color="#ffd05a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2663f"/><stop offset="1" stop-color="#5c1244"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a3"/><stop offset=".5" stop-color="#f0b323"/><stop offset="1" stop-color="#a9650d"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1046"/><stop offset="1" stop-color="#b03a6a"/></linearGradient>
+<linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a765"/><stop offset="1" stop-color="#a8551f"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a86a14"/><stop offset=".35" stop-color="#ffe08a"/><stop offset="1" stop-color="#a86a14"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6b6b"/><stop offset="1" stop-color="#0a3540"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#ffd76b" stop-opacity=".95"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0-16Q2-2 16 0Q2 2 0 16Q-2 2-16 0Q-2-2 0-16Z"/>
+<path id="frame" d="M296 203L284 165Q281 157 272 157H188Q180 157 177 165L164 200H118Q96 200 96 222V366Q96 392 122 392H436" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<mask id="cm" maskUnits="userSpaceOnUse" x="140" y="214" width="160" height="160"><circle cx="221" cy="294" r="72" fill="#fff"/><path d="M204 270L232 264H300V319H240L214 324L192 306L190 288Z"/><g fill="none" stroke="#000" stroke-width="5"><path id="bl" d="M221 220Q188 238 191 286"/><use href="#bl" transform="rotate(60 221 294)"/><use href="#bl" transform="rotate(120 221 294)"/><use href="#bl" transform="rotate(180 221 294)"/><use href="#bl" transform="rotate(240 221 294)"/><use href="#bl" transform="rotate(300 221 294)"/></g></mask>
+<g id="cam"><use href="#frame"/><rect x="193" y="181" width="67" height="20" rx="10" fill="#fff"/><rect x="140" y="214" width="144" height="160" fill="#fff10a" mask="url(#cm)"/></g>
+<g id="logo" fill-rule="evenodd"><path fill="#fff" d="M182.0 146.4L178.3 147.0L172.5 149.2L169.3 151.5L164.8 156.0L160.7 163.0L158.0 171.5L154.9 179.0L153.9 183.5L151.5 189.1L148.5 189.6L120.0 189.5L112.5 190.5L108.1 192.0L101.8 196.0L96.0 201.3L92.1 206.5L89.6 212.5L88.0 215.0L86.2 221.0L85.2 232.5L84.9 240.0L84.9 253.0L85.3 255.0L84.9 257.5L85.0 361.5L86.2 375.0L88.2 380.5L91.6 386.5L96.5 392.6L102.5 397.0L106.2 399.0L114.5 401.0L365.5 401.3L366.2 402.0L366.3 403.0L366.3 484.5L365.6 487.0L360.3 492.5L360.0 494.5L360.5 495.3L361.5 495.7L368.5 496.1L380.5 496.1L394.5 495.2L395.1 494.5L395.2 492.5L393.0 490.5L389.9 488.5L388.9 486.5L388.3 482.5L387.8 402.5L388.7 401.5L391.0 401.2L433.5 401.2L438.5 400.6L441.5 398.8L443.8 395.5L444.6 391.5L444.1 388.5L442.0 385.5L440.5 384.0L437.5 382.4L430.5 381.9L414.5 381.8L120.5 381.9L117.0 381.6L112.0 379.6L107.8 375.0L106.6 372.0L105.6 365.5L106.0 272.0L105.6 232.0L106.2 224.5L107.4 220.0L109.7 216.0L113.5 211.8L118.4 209.5L120.5 209.1L158.5 209.1L163.5 208.5L165.6 207.0L167.5 204.5L170.3 194.5L173.5 187.0L176.3 177.0L177.5 175.0L178.3 172.0L181.0 168.0L183.1 166.5L185.5 166.2L262.5 166.1L272.0 166.4L275.0 168.3L277.7 172.5L279.4 178.5L280.5 184.7L281.5 186.7L282.2 190.5L283.3 192.5L284.5 199.3L286.3 205.0L288.0 208.4L291.0 210.9L296.5 211.5L302.5 210.6L305.1 207.5L305.3 205.0L304.6 200.5L303.0 194.5L301.5 191.0L298.8 179.0L295.8 170.0L295.0 165.5L293.2 160.5L290.5 156.4L287.4 153.0L285.0 150.9L281.9 149.0L276.5 146.8L267.0 146.2ZM203.0 181.0L198.5 182.0L196.0 184.0L194.1 186.5L193.0 190.5L194.0 195.3L195.9 198.5L199.5 200.6L208.0 200.9L252.5 200.7L255.1 199.5L257.1 197.5L259.3 192.5L259.4 190.0L258.0 186.3L256.8 184.5L254.0 182.2L250.0 181.0L238.5 180.6ZM462.5 235.9L442.5 239.0L439.0 240.3L435.7 241.0L434.6 242.0L434.4 244.0L435.1 245.5L440.0 247.0L441.5 248.2L442.8 250.5L443.3 254.5L443.7 277.0L443.6 279.0L443.1 279.5L441.5 279.3L438.0 276.4L434.0 274.7L426.5 273.1L420.5 273.0L411.5 274.3L406.3 276.5L400.0 280.4L395.8 284.5L390.0 292.9L388.0 297.6L387.4 300.5L385.8 304.5L385.2 316.0L386.0 323.5L387.2 326.0L388.1 329.5L390.0 334.1L395.0 341.2L400.0 345.9L407.4 350.0L413.0 351.6L416.0 352.0L422.5 351.9L425.5 351.4L430.5 349.7L437.0 345.8L439.5 343.8L442.0 341.0L442.8 339.5L443.5 339.1L444.1 339.5L444.3 340.5L444.6 349.5L445.5 351.0L459.0 350.0L464.5 348.6L472.0 348.1L473.5 347.1L473.7 345.5L473.0 344.0L468.5 342.0L466.3 340.0L464.5 335.0L464.1 333.0L464.7 256.5L464.1 238.0L463.5 236.3ZM547.0 235.9L528.0 239.0L525.5 240.2L521.5 241.1L520.1 242.5L520.0 244.0L520.9 245.5L526.0 246.7L528.0 248.3L528.7 249.5L529.6 272.5L529.3 277.5L528.5 278.9L527.5 278.8L524.5 276.3L521.4 274.5L514.5 273.3L509.0 273.1L499.5 274.4L495.0 276.4L488.5 280.6L484.5 284.6L483.4 286.5L480.4 290.0L478.5 294.0L476.4 300.5L474.4 309.5L474.4 315.5L475.8 320.5L476.4 325.0L478.5 331.5L483.5 339.5L489.8 346.0L493.0 347.9L495.0 348.5L496.0 349.6L504.0 351.7L509.5 351.9L513.0 351.4L517.5 349.8L523.5 346.3L529.5 340.9L530.0 341.0L530.5 342.0L530.9 349.5L531.2 350.5L532.0 351.1L545.0 350.0L552.0 348.4L558.5 348.1L559.5 347.5L559.9 345.5L559.5 343.6L558.5 343.0L556.0 342.7L553.5 341.1L551.8 339.0L550.7 335.5L550.6 238.0L550.2 236.5L549.5 235.8ZM321.5 273.0L312.0 274.3L307.4 275.5L302.0 276.3L298.5 277.6L295.5 278.2L294.4 279.5L294.3 280.5L295.0 281.4L300.8 284.5L303.1 288.5L303.6 333.0L305.7 339.5L309.4 345.0L316.4 350.0L320.5 351.4L324.5 351.9L332.0 351.8L338.0 350.0L345.0 345.5L351.0 340.2L351.6 340.5L352.1 342.0L352.4 349.5L353.5 351.0L367.4 350.0L372.0 348.6L378.5 348.2L380.8 347.5L381.6 345.5L381.0 343.5L380.0 342.9L377.5 342.5L374.5 340.2L373.9 339.0L373.3 335.5L373.1 279.5L373.0 275.0L372.5 273.6L370.5 272.9L367.0 273.7L360.0 274.4L355.5 275.6L351.0 276.2L347.5 277.7L344.0 278.3L343.2 279.0L342.9 280.5L343.4 281.5L346.5 282.4L349.5 284.0L351.8 288.0L352.0 329.5L350.5 332.1L345.5 336.4L340.0 338.1L336.0 338.4L332.5 338.0L328.0 335.9L326.8 334.5L324.9 329.5L324.5 275.0L324.1 273.5L323.5 273.0ZM571.0 273.8L570.0 275.5L568.6 290.0L568.5 297.0L569.0 298.0L570.0 298.6L572.0 298.9L573.3 298.5L575.1 296.5L576.0 293.7L579.7 288.0L584.5 284.1L587.5 283.3L592.5 282.7L604.5 282.8L605.4 283.0L605.6 283.5L605.3 285.0L600.0 292.7L597.3 298.0L592.0 305.9L591.2 308.0L588.1 312.0L581.6 323.5L578.5 327.6L577.7 329.5L571.9 339.0L568.5 343.8L566.8 348.0L567.1 349.5L569.0 350.2L574.0 350.3L626.5 350.3L629.5 350.2L631.0 349.6L632.3 344.5L632.9 335.0L633.8 330.0L633.6 328.0L632.0 327.2L629.5 327.5L623.9 336.0L619.4 340.0L616.0 341.4L611.5 342.0L599.0 342.2L595.0 341.9L594.0 341.0L597.7 334.0L603.7 324.0L607.0 319.5L609.4 315.0L618.2 301.5L621.2 296.0L622.5 294.7L625.0 289.8L628.4 285.0L631.9 277.5L632.0 275.5L631.5 274.5L628.0 273.8ZM637.5 274.0L635.4 274.5L635.0 275.5L635.2 277.0L636.5 278.5L639.9 280.0L642.3 284.0L646.8 296.0L648.0 297.5L648.9 300.0L649.9 301.5L652.5 309.0L654.1 311.5L656.3 318.5L659.9 325.5L662.5 333.5L663.9 335.5L665.8 340.0L668.4 348.0L667.7 353.0L666.5 355.7L665.7 359.0L661.5 365.7L660.0 365.5L657.5 361.9L655.5 360.3L653.0 359.2L650.0 358.9L645.0 361.1L643.0 362.9L641.0 366.2L640.5 369.5L640.8 372.0L643.6 376.5L647.5 379.6L652.0 381.3L655.5 381.4L661.0 379.4L664.4 377.0L669.6 370.5L672.0 363.5L675.2 356.5L678.0 347.5L679.3 345.5L682.0 336.0L686.7 324.0L687.9 319.0L690.9 311.5L691.9 307.0L693.7 302.0L696.8 294.5L699.4 285.5L701.7 280.5L704.5 278.8L705.7 277.0L706.0 275.5L705.5 274.4L703.5 273.8L687.5 273.8L685.5 274.6L685.1 276.0L685.5 277.7L686.5 278.8L689.0 279.5L690.4 280.5L691.1 282.0L691.2 284.5L688.2 293.5L687.0 299.4L686.0 301.3L685.2 304.5L684.0 306.8L683.3 310.0L682.3 312.0L681.4 316.5L679.8 320.0L679.5 321.6L678.5 322.4L677.8 321.5L675.1 312.5L672.0 306.0L671.6 304.0L669.0 296.5L668.1 295.0L664.2 282.5L664.3 281.0L664.9 280.0L667.3 279.0L669.0 277.5L669.4 275.5L669.0 274.5L667.7 274.0L665.0 273.8ZM426.5 285.5L422.0 285.9L418.0 288.1L414.0 291.6L411.3 295.5L409.6 299.0L409.1 302.0L408.5 308.5L408.9 319.5L409.5 323.5L411.4 328.0L416.0 334.0L419.7 336.5L424.0 338.1L431.0 338.3L436.5 336.7L439.7 334.5L442.4 331.0L443.5 327.5L443.9 324.5L443.3 296.5L442.0 292.6L440.0 290.0L437.5 288.0L433.5 285.8ZM513.5 285.5L510.0 286.0L505.9 288.0L501.7 292.0L499.5 295.2L497.6 300.5L497.1 303.5L496.8 311.0L497.2 320.0L499.6 328.0L504.0 334.0L507.8 336.5L512.0 338.0L519.0 338.4L524.0 336.6L526.0 335.2L528.5 332.1L528.9 331.0L529.5 327.5L529.1 294.0L528.5 291.9L526.4 289.5L521.5 286.0L519.5 285.6ZM505.0 399.0L498.0 399.7L488.5 401.8L486.5 402.7L482.6 403.5L481.8 404.5L481.8 406.0L482.3 407.0L486.5 409.0L487.6 410.0L488.8 413.5L489.0 416.5L488.7 483.5L488.2 487.0L487.4 489.0L482.5 493.0L482.6 494.5L484.5 495.6L491.5 495.9L513.0 495.6L515.0 495.2L515.9 494.5L515.8 492.5L510.3 488.5L509.3 487.0L508.9 485.0L508.6 481.0L508.8 414.5L508.5 400.5L508.0 399.5L507.0 398.9ZM435.0 427.0L431.5 427.3L427.5 428.6L423.5 429.3L421.0 430.6L417.5 431.4L415.5 432.7L414.1 434.5L413.6 436.0L413.1 448.5L413.4 449.5L415.5 450.0L417.5 449.0L421.3 442.0L426.0 437.3L431.5 434.9L436.5 434.5L440.5 435.0L444.5 436.4L445.9 437.5L447.9 440.5L450.0 445.8L450.3 448.0L449.9 451.0L448.5 452.0L437.5 452.8L428.5 454.9L418.4 458.5L412.5 463.0L410.1 466.0L407.7 470.0L405.8 476.5L405.6 479.0L406.2 482.0L407.7 486.5L409.5 489.6L412.5 493.0L418.5 496.7L426.5 498.1L431.0 497.8L436.5 496.8L443.5 493.1L449.5 488.2L452.5 495.5L454.0 496.8L463.0 497.0L466.9 496.5L470.0 495.6L475.5 495.1L476.8 494.5L477.5 493.0L477.0 490.8L472.1 489.0L470.5 486.9L469.9 485.0L469.7 448.0L467.6 440.0L465.9 437.0L460.5 431.4L450.5 427.5L444.5 426.9ZM547.0 427.0L543.5 427.3L533.5 431.3L530.1 433.5L525.1 438.0L521.4 443.0L519.8 446.0L518.7 449.5L517.5 452.0L515.9 459.0L516.0 465.5L517.4 471.5L520.0 478.5L525.5 486.8L530.0 490.6L533.4 493.0L537.4 495.0L540.0 495.5L543.5 497.0L549.5 497.4L557.0 497.0L558.5 496.7L560.0 495.6L562.1 495.0L565.8 493.0L570.5 489.0L575.5 482.6L576.9 479.5L576.5 477.5L575.5 476.4L574.5 476.3L569.0 481.2L564.5 483.1L560.5 483.6L552.0 483.0L548.0 481.0L542.9 477.0L540.8 474.0L539.2 470.5L537.1 463.5L537.1 462.5L538.5 461.3L543.5 461.0L577.0 461.1L578.5 460.4L579.1 459.5L579.3 456.0L576.7 444.0L573.0 437.4L569.5 433.5L563.0 429.5L557.0 427.2ZM608.0 427.0L602.5 427.5L600.8 428.5L598.0 429.2L592.0 432.8L587.8 438.0L586.0 442.1L585.2 447.5L586.1 453.5L588.0 457.5L591.6 461.5L596.6 465.5L610.0 472.0L614.6 476.0L616.0 479.0L616.0 480.5L614.9 484.0L612.5 487.1L608.5 488.2L603.5 488.1L599.5 487.0L594.7 483.0L591.9 479.0L591.0 475.9L590.1 474.5L587.5 474.0L586.3 474.5L585.9 477.0L585.9 488.5L586.5 492.3L587.5 493.0L590.5 493.7L592.5 494.7L603.0 496.7L608.5 496.7L616.9 495.0L623.0 492.1L628.5 487.0L631.2 480.5L632.3 479.0L632.5 476.0L632.1 470.0L628.1 462.5L624.0 458.5L621.2 456.5L619.0 455.7L614.6 453.0L608.0 450.1L604.0 447.1L602.3 444.5L601.5 442.0L602.0 438.9L603.5 436.9L605.5 435.4L608.5 434.5L613.0 434.6L615.0 435.0L618.5 437.1L622.5 442.0L623.3 444.5L624.0 445.5L625.5 446.3L627.5 446.0L628.3 445.0L628.6 441.5L628.4 432.5L628.0 431.1L626.4 429.5L622.0 428.6L619.0 427.4ZM549.0 434.5L546.5 434.9L543.5 436.4L540.6 439.5L538.8 443.0L538.1 447.0L536.9 450.5L536.9 451.5L537.5 452.4L543.0 453.0L558.5 453.2L559.7 452.5L560.2 451.0L559.9 445.0L557.9 440.0L555.0 436.5L552.0 434.8ZM441.5 460.0L439.0 460.3L434.0 462.1L431.3 464.0L429.0 467.3L427.1 471.5L427.1 476.5L429.1 481.0L431.5 483.4L434.5 485.1L436.5 485.7L441.5 485.5L445.7 483.5L447.9 481.5L449.5 478.9L450.1 477.0L450.4 470.5L450.2 461.5L449.8 460.5L448.0 459.6Z"/><path fill="#fff10a" d="M209.0 222.5L199.5 224.4L188.7 228.5L180.8 233.5L177.9 239.5L177.7 254.5L178.5 260.0L180.9 270.5L182.4 275.0L187.4 286.5L189.5 288.1L190.5 288.1L191.5 287.0L198.1 272.5L199.9 270.5L201.0 268.0L205.0 262.0L210.2 255.5L216.4 249.0L229.5 239.8L235.5 236.3L238.5 235.3L240.5 233.7L245.0 232.4L246.3 231.0L246.2 230.0L243.1 227.5L233.0 224.0L222.5 222.5L216.5 222.1ZM252.5 236.4L247.0 237.7L244.3 239.0L240.0 240.2L224.5 249.8L223.0 251.5L217.5 256.0L214.2 259.5L211.3 264.0L211.2 265.5L212.5 266.3L215.0 266.6L257.5 266.8L270.0 266.8L273.0 266.1L277.5 266.3L279.9 265.5L280.8 264.0L280.6 262.0L277.2 256.5L275.6 255.0L274.5 252.3L272.5 250.3L270.5 247.4L268.4 246.0L264.7 241.5L261.5 239.3L259.0 236.9L256.0 236.0ZM170.0 242.8L164.0 248.3L160.3 253.5L154.0 265.4L152.6 270.5L151.2 273.0L149.2 284.0L148.9 288.5L149.1 301.5L149.9 304.5L150.1 307.0L151.5 308.7L156.5 312.1L159.0 312.9L161.0 314.1L164.5 314.9L177.0 319.5L193.0 320.9L202.0 320.2L204.9 319.5L205.5 319.0L205.5 317.9L197.5 310.3L193.1 305.0L190.3 302.5L182.6 290.5L176.1 275.0L174.8 270.5L173.0 261.0L172.1 250.5L172.2 244.5L171.5 243.0ZM245.5 318.0L241.0 318.5L240.0 319.9L236.5 330.0L233.0 338.5L229.7 345.0L227.1 348.5L226.2 351.0L224.1 352.5L220.9 358.5L218.5 361.5L218.3 363.0L219.5 364.5L221.0 364.7L228.0 364.0L238.5 362.3L247.5 358.6L254.5 355.0L256.5 352.7L260.1 351.0L262.4 348.5L266.5 345.6L268.1 343.5L271.2 340.5L272.9 337.0L275.0 334.5L278.2 329.5L280.0 324.7L282.2 320.5L281.5 319.1L279.5 318.0L277.5 317.7ZM157.0 318.9L155.5 319.7L155.4 321.5L159.1 327.5L160.5 331.5L163.3 334.0L168.2 341.0L173.5 346.1L183.5 353.7L192.0 358.3L201.5 361.9L206.0 362.7L209.0 362.3L211.0 361.0L219.6 350.5L220.8 348.0L222.5 346.3L228.7 334.5L229.3 332.0L232.0 325.5L232.7 321.5L232.4 320.5L230.5 320.1L226.5 321.3L224.5 321.0L223.0 322.2L212.5 324.6L206.0 325.5L191.0 326.1L176.5 325.1L174.5 323.9L161.0 320.7L158.7 319.0Z"/></g>
+<text id="tag" x="362" y="543" textLength="275" lengthAdjust="spacingAndGlyphs" fill="#fff" opacity=".85" font-family="'Mukta Malar',sans-serif" font-style="italic" font-size="34">CREATIVE AGENCY</text>
+<symbol id="mark" viewBox="84 144 230 262"><use href="#cam"/></symbol>
+
+<!-- the tea stall, drawn once and shown raw and finished -->
+<symbol id="stall" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="url(#wall)"/>
+<g fill="#0a2c33"><rect y="150" width="960" height="14"/><rect y="164" width="960" height="10" opacity=".5"/></g>
+<g><rect x="60" y="62" width="70" height="88" rx="10" fill="#d9763b"/><rect x="66" y="48" width="58" height="18" rx="5" fill="#c3173a"/><rect x="152" y="62" width="70" height="88" rx="10" fill="#e9c27a"/><rect x="158" y="48" width="58" height="18" rx="5" fill="#c3173a"/><rect x="244" y="62" width="70" height="88" rx="10" fill="#8a4a24"/><rect x="250" y="48" width="58" height="18" rx="5" fill="#c3173a"/><rect x="742" y="74" width="60" height="76" rx="9" fill="#e9c27a"/><rect x="748" y="60" width="48" height="18" rx="5" fill="#c3173a"/><rect x="820" y="62" width="76" height="88" rx="10" fill="#d9763b"/><rect x="827" y="48" width="62" height="18" rx="5" fill="#c3173a"/></g>
+<g fill="#fff" opacity=".22"><rect x="70" y="74" width="8" height="60" rx="4"/><rect x="162" y="74" width="8" height="60" rx="4"/><rect x="254" y="74" width="8" height="60" rx="4"/><rect x="830" y="74" width="8" height="60" rx="4"/></g>
+<path d="M0 420H960V540H0Z" fill="#7a2e1c"/><path d="M0 420H960V434H0Z" fill="#c4623a"/>
+<ellipse cx="480" cy="478" rx="150" ry="16" fill="#3e120c" opacity=".6"/>
+<g transform="rotate(-62 590 118)"><path d="M548 60H640L630 178H558Z" fill="url(#brass)"/><ellipse cx="594" cy="60" rx="46" ry="10" fill="#7c430c"/><path d="M553 92H636" stroke="#8a5310" stroke-width="4"/></g>
+<path d="M531 150C500 178 484 240 482 330" fill="none" stroke="#c97a3a" stroke-width="17" stroke-linecap="round"/>
+<path class="pour" d="M531 150C500 178 484 240 482 330" fill="none" stroke="#f0bd80" stroke-width="6"/>
+<path d="M396 288H568L546 478H418Z" fill="#fff" opacity=".22"/>
+<path d="M403 344H561L546 472H418Z" fill="url(#tea)"/>
+<ellipse cx="482" cy="344" rx="79" ry="15" fill="#fbe3bd"/><g fill="#fff6e4"><circle cx="446" cy="341" r="8"/><circle cx="520" cy="346" r="9"/><circle cx="500" cy="337" r="6"/></g>
+<path d="M412 304 430 462" stroke="#fff" stroke-width="8" opacity=".55" stroke-linecap="round"/>
+<path d="M396 288H568" stroke="#fff" stroke-width="4" opacity=".7"/>
+<g transform="translate(690 432)"><ellipse cx="50" cy="28" rx="120" ry="18" fill="#dfe6e6"/><ellipse cx="50" cy="22" rx="98" ry="12" fill="#b9c6c6"/><circle cx="16" cy="0" r="27" fill="#c57a2c"/><circle cx="66" cy="2" r="27" fill="#d98c38"/><circle cx="42" cy="-28" r="27" fill="#e79c44"/><path d="M26-40Q38-52 52-44" stroke="#ffd592" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+</symbol>
+</defs></svg>
+
+<svg id="iris" viewBox="-1000 -500 2000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none"></svg>
+<header><div class="in">
+<a class="logo" href="#top" aria-label="Cuddzy Tales, home"><svg viewBox="82 142 632 362" aria-hidden="true"><use href="#logo"/></svg></a>
+<nav aria-label="Main"><a href="#drone">Fly</a><a href="#sound">Make noise</a><a href="#poster-you">Be the star</a><a href="#make">What we make</a><a href="#about">About</a></nav>
+<div class="roll"><button id="rollbtn" type="button" aria-expanded="false" aria-controls="rollbox"><span id="cells"></span></button><div id="rollbox" hidden><b>Fill your film roll</b><ul id="todo"></ul></div></div>
+<a class="btn yes" href="tel:+917708072888">Call us</a>
+</div></header>
+<div id="toast" role="status"></div>
+
+<main>
+<section class="hero" id="top">
+<div class="stage" id="stage">
+<canvas id="gl" tabindex="0" role="img" aria-label="A 3D film set with your product on a turntable. Drag, or use the arrow keys, to turn it."></canvas>
+<div class="hint">Drag to turn the set. Tap for sparks.</div>
+<div class="filmui"><div class="top"><span id="time">00:00</span><button id="mute" type="button" aria-pressed="true">Sound on</button><button id="stop" type="button">Close</button></div>
+<div id="board" aria-hidden="true"><b id="clapname"></b><span id="clapinfo"></span></div>
+<div id="endcard" hidden><p>Directed by you, on a web page. Now imagine <b id="endname"></b> with a real crew, real lights and real editing.</p><div class="acts"><button class="yes" id="real" type="button">Make me a real one</button><button class="line" id="again" type="button">Play again</button><button class="line" id="edit" type="button">Change my ad</button></div></div></div>
+</div>
+<div class="panel"><div>
+<h1>Direct an ad for your business. Right here.</h1>
+<p>We're Cuddzy Tales, a video production and digital marketing agency in Cuddalore. Take our studio for a spin.</p>
+<fieldset><label for="bname">Your business name</label><input id="bname" maxlength="28" placeholder="Type it in English or தமிழ்" autocomplete="organization"></fieldset>
+<fieldset><legend>What are we filming?</legend><div class="pick" id="subject"></div></fieldset>
+<div class="two"><fieldset><legend>Light</legend><div class="pick" id="light"></div></fieldset>
+<fieldset><legend>Camera move</legend><div class="pick" id="move"></div></fieldset></div>
+<button class="yes" id="action" type="button">Action!</button>
+</div></div>
+</section>
+
+<section class="band grade" id="work"><div class="in">
+<div class="head"><h2>Drag the playhead. See what editing does.</h2><p>Same tea, same glass. On one side, the clip straight from the camera. On the other, after colour, light, VFX and titles.</p></div>
+<div class="screen" id="screen">
+<svg class="raw" viewBox="0 0 960 540" aria-hidden="true"><use href="#stall"/></svg>
+<div class="fin"><svg viewBox="0 0 960 540" aria-hidden="true"><use href="#stall"/>
+<circle cx="740" cy="60" r="400" fill="url(#lamp)" opacity=".7"/><circle cx="482" cy="350" r="230" fill="url(#lamp)" opacity=".5"/>
+<g fill="none" stroke="#fff6ec" stroke-width="13" stroke-linecap="round" opacity=".8"><path class="steam" d="M428 270Q404 236 430 206T424 140"/><path class="steam" style="animation-delay:-1.400s" d="M556 268Q584 236 558 208T566 150"/></g>
+<g fill="#ffd21f"><g transform="translate(380 250)"><use href="#star" class="tw"/></g><g transform="translate(610 300)"><use href="#star" class="tw" style="animation-delay:-.9s"/></g><g transform="translate(330 390)"><use href="#star" class="tw" style="animation-delay:-.4s"/></g></g>
+<g transform="rotate(-5 200 280)" font-family="'Mukta Malar',sans-serif" font-weight="800"><text x="52" y="292" font-size="92" fill="#ffd21f" stroke="#35051a" stroke-width="14" paint-order="stroke" stroke-linejoin="round">சூடான</text><text x="104" y="384" font-size="104" fill="#fff6ec" stroke="#b5143c" stroke-width="16" paint-order="stroke" stroke-linejoin="round">டீ!</text></g>
+</svg></div>
+<div class="bar"></div>
+<input type="range" id="grade" min="4" max="96" value="52" aria-label="Move between the finished reel and the raw clip">
+</div>
+<div class="ends"><span>Finished reel</span><span>Raw clip</span></div>
+</div></section>
+
+<section class="dronesec" id="drone"><div class="in"><div class="head"><h2>Fly the drone over Cuddalore</h2><p>Steer through the yellow frames. Every frame you catch becomes a real shot, taken by you.</p></div></div>
+<div class="dronebox" id="dronebox"><canvas id="sky" tabindex="0" role="img" aria-label="A 3D flight over a beach, a lighthouse, a temple tower and a colourful town. Steer with your finger, mouse or arrow keys."></canvas>
+<div class="hud" aria-live="polite"><span id="shots"></span><button id="dquit" type="button">Stop</button><i><b id="prog"></b></i></div>
+<div class="dcard" id="dstart"><button class="yes" id="dgo" type="button">Take off</button><p>Move your finger or mouse to steer</p></div>
+<div class="dcard dend" id="dend" hidden><h3 id="dres"></h3><p id="dcount"></p><div id="dstrip"></div><div class="acts"><button class="yes" id="dagain" type="button">Fly again</button><a class="btn line" href="#talk">Film my place</a></div></div>
+</div></section>
+
+<section class="band make" id="make"><div class="in">
+<h2>What we make</h2>
+<div class="reel">
+<article style="--c:#e3264f;--t:#fff"><svg viewBox="0 0 400 190" aria-hidden="true"><defs><clipPath id="ph"><rect x="154" y="22" width="92" height="156" rx="10"/></clipPath></defs><circle cx="200" cy="96" r="92" fill="#b5143c"/><rect x="146" y="14" width="108" height="172" rx="18" fill="#2a0413"/><g clip-path="url(#ph)"><g class="up"><rect x="154" y="22" width="92" height="156" fill="#ffd21f"/><circle cx="200" cy="86" r="26" fill="#e3264f"/><path d="M192 73 212 86 192 99Z" fill="#fff"/><rect x="154" y="150" width="92" height="156" fill="#ff8a3c"/><path d="M154 270 190 210 216 246 232 226 246 270Z" fill="#8e1238"/></g></g><g class="hop" style="--i:1" fill="#fff"><path d="M296 90C276 72 286 54 296 66C306 54 316 72 296 90Z"/></g><g class="hop" style="--i:3" fill="#ffd21f"><path d="M104 120C84 102 94 84 104 96C114 84 124 102 104 120Z"/></g></svg><div><h3>Reels</h3><p>Short vertical videos with strong openings, Tamil titles and sound that fits.</p></div></article>
+<article style="--c:#ffd21f;--t:#2a0413"><svg viewBox="0 0 400 190" aria-hidden="true"><rect x="110" y="78" width="180" height="106" rx="8" fill="#2a0413"/><g stroke="#fff6ec" stroke-width="3" opacity=".7"><path d="M126 118H274M126 150H274M186 118V150"/></g><g class="clap"><rect x="110" y="50" width="180" height="28" rx="5" fill="#fff6ec"/><path d="M130 50H158L142 78H114ZM186 50H214L198 78H170ZM242 50H270L254 78H226Z" fill="#b5143c"/></g></svg><div><h3>Brand videos</h3><p>Films and ads that explain who you are and why customers should choose you.</p></div></article>
+<article style="--c:#0d5c63;--t:#fff"><svg viewBox="0 0 400 190" aria-hidden="true"><path d="M0 170H400M40 190 130 130M360 190 270 130M200 190V130M60 150H340" stroke="#5cc4bd" opacity=".5"/><g id="drg" fill="none" stroke="#8ff0e6" stroke-width="2"><path d="M200 24 268 62V130L200 168 132 130V62ZM132 62 200 98 268 62M200 98V168M166 43 234 80V149M234 43 166 80V149"/></g><g class="solid"><path d="M200 24 268 62 200 98 132 62Z" fill="#ffe27a"/><path d="M132 62 200 98V168L132 130Z" fill="#ff8a3c"/><path d="M268 62 200 98V168L268 130Z" fill="#e3264f"/></g></svg><div><h3>VFX</h3><p>Things a camera can't catch: 3D objects, impossible scenes, clean-ups and effects.</p></div></article>
+<article style="--c:#fff6ec;--t:#2a0413"><svg viewBox="0 0 400 190" aria-hidden="true"><g class="hop" style="--i:0"><circle cx="100" cy="100" r="30" fill="#e3264f"/></g><g class="hop" style="--i:1"><rect x="140" y="70" width="58" height="58" rx="8" fill="#ffd21f"/></g><g class="hop" style="--i:2"><path d="M240 66 274 130H206Z" fill="#0d5c63"/></g><g class="hop" style="--i:3"><path d="M286 100A30 30 0 0 1 346 100Z" fill="#ff8a3c"/></g><path d="M66 164H350" stroke="#2a0413" stroke-width="4" stroke-linecap="round"/></svg><div><h3>Motion graphics</h3><p>Moving titles, logos and infographics that make your message easy to follow.</p></div></article>
+<article style="--c:#4b1d6b;--t:#fff"><svg viewBox="0 0 400 190" aria-hidden="true"><path class="draw" pathLength="1" d="M40 150C90 40 130 40 160 110S230 180 262 84S330 40 366 70" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round"/><g fill="#fff"><g transform="translate(100 58)"><use href="#star" class="tw"/></g><g transform="translate(262 60)"><use href="#star" class="tw" style="animation-delay:-.9s"/></g><g transform="translate(330 134)"><use href="#star" class="tw" style="animation-delay:-1.500s"/></g></g></svg><div><h3>AI-powered content</h3><p>Scenes made with AI and finished by our editors, for ideas that are hard to shoot.</p></div></article>
+<article style="--c:#ff8a3c;--t:#2a0413"><svg viewBox="0 0 400 190" aria-hidden="true"><g fill="#8e1238"><rect class="grow" style="--i:0" x="80" y="120" width="42" height="40"/><rect class="grow" style="--i:1" x="136" y="96" width="42" height="64"/><rect class="grow" style="--i:2" x="192" y="70" width="42" height="90"/><rect class="grow" style="--i:3" x="248" y="38" width="42" height="122" fill="#fff6ec"/></g><path d="M64 160H330" stroke="#2a0413" stroke-width="4" stroke-linecap="round"/><g class="bob"><path d="M306 60 346 92 326 95 336 118 326 122 316 100 302 112Z" fill="#2a0413"/></g></svg><div><h3>Digital marketing</h3><p>We put your videos to work online, so the right people see them and get in touch.</p></div></article>
+</div></div></section>
+
+<section class="soundsec" id="sound"><div class="in"><div class="head"><h2>This street has no sound. Fix it.</h2><p>Tap anything in the picture. Each sound joins the loop, and soon you have a soundtrack.</p></div>
+<svg id="street" viewBox="0 0 1200 520" role="img" aria-label="A night street in Cuddalore with rain cloud, temple, tea stall, auto, dog, drummer and a fan on a balcony">
+<defs><linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160a3a"/><stop offset=".75" stop-color="#6a1b5c"/><stop offset="1" stop-color="#c2414f"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#nite)"/><rect id="bolt" width="1200" height="520" fill="#dcd0ff" opacity="0"/>
+<g fill="#fff6ec"><circle cx="430" cy="60" r="2.500"/><circle cx="560" cy="110" r="2"/><circle cx="700" cy="48" r="2.500"/><circle cx="880" cy="90" r="2"/><circle cx="1130" cy="50" r="2.500"/></g><path d="M1010 52A38 38 0 1 0 1046 104A32 32 0 1 1 1010 52Z" fill="#ffe59a"/>
+<g fill="#3b0f46"><rect x="330" y="250" width="110" height="200"/><rect x="560" y="210" width="120" height="240"/><rect x="1080" y="230" width="120" height="220"/></g>
+<rect y="436" width="1200" height="84" fill="#1d0722"/><path d="M0 478H1200" stroke="#ffd21f" stroke-width="5" stroke-dasharray="46 34" opacity=".7"/>
+<g id="s-bell" class="tapme"><g fill="#e8a13c"><path d="M140 440V330H330V440Z"/><path d="M154 330 168 280H302L316 330Z" fill="#2f9a94"/><path d="M172 280 184 234H286L298 280Z" fill="#e3264f"/><path d="M188 234 200 192H270L282 234Z" fill="#f48b5b"/><path d="M200 192Q235 154 270 192Z"/></g><g fill="#fff1dc" opacity=".85"><rect x="180" y="296" width="14" height="24"/><rect x="228" y="296" width="14" height="24"/><rect x="276" y="296" width="14" height="24"/><rect x="198" y="248" width="12" height="22"/><rect x="229" y="248" width="12" height="22"/><rect x="260" y="248" width="12" height="22"/></g><path d="M200 440V376Q235 336 270 376V440Z" fill="#35051a"/><g class="swing" style="transform-origin:235px 352px"><path d="M235 352V372" stroke="#ffd21f" stroke-width="4"/><path d="M212 412Q216 372 235 372T258 412Z" fill="#ffd21f"/><circle cx="235" cy="416" r="6" fill="#ffd21f"/></g></g>
+<g id="s-tea" class="tapme"><rect x="452" y="300" width="190" height="140" fill="#0f6b6a"/><rect x="452" y="372" width="190" height="68" fill="#8a4a22"/><path d="M436 300H658L640 258H454Z" fill="#fff6ec"/><g fill="#d11c3f"><path d="M436 300H473L484 258H454Z"/><path d="M510 300H547L547 258H515Z"/><path d="M584 300H621L610 258H578Z"/></g><circle cx="520" cy="326" r="17" fill="#8a5a3c"/><path d="M494 372Q496 344 520 344T546 372Z" fill="#fff6ec"/><g class="pour"><path d="M548 334 566 324 574 340 556 350Z" fill="#c9c4c6"/><path class="stream" d="M568 342Q576 354 576 366" stroke="#e8933c" stroke-width="5" fill="none"/></g><path d="M567 356H586L583 374H570Z" fill="#fff6ec" opacity=".85"/><rect x="600" y="340" width="22" height="32" rx="4" fill="#ffd21f"/><text x="547" y="414" font-family="'Mukta Malar',sans-serif" font-weight="800" font-size="30" fill="#ffd21f" text-anchor="middle">டீ கடை</text></g>
+<g id="s-whistle" class="tapme"><rect x="690" y="150" width="160" height="290" fill="#a83263"/><g fill="#ffd98a"><rect x="708" y="320" width="26" height="34" rx="3"/><rect x="756" y="320" width="26" height="34" rx="3"/><rect x="804" y="320" width="26" height="34" rx="3"/></g><rect x="720" y="380" width="44" height="60" fill="#35051a"/><rect x="716" y="180" width="108" height="86" fill="#35051a"/><g class="cheer"><circle cx="770" cy="212" r="17" fill="#8a5a3c"/><path d="M744 262Q746 230 770 230T796 262Z" fill="#5fe0cf"/><path d="M790 240 780 218" stroke="#8a5a3c" stroke-width="8" stroke-linecap="round"/></g><path d="M704 262H836V270H704ZM712 236V264M738 246V264M766 246V264M796 246V264M828 236V264M704 238H836" fill="#ffd21f" stroke="#ffd21f" stroke-width="4"/><g class="notes" fill="none" stroke="#5fe0cf" stroke-width="6" stroke-linecap="round"><path d="M838 196Q850 208 838 222"/><path d="M856 184Q876 208 856 236"/></g></g>
+<g id="s-horn" class="tapme"><g class="shake"><path d="M880 440V356Q884 318 924 318H1006Q1026 322 1034 366L1052 384V440Z" fill="#ffd21f"/><path d="M880 356Q884 318 924 318H1006Q1026 322 1032 356Z" fill="#1d3a1f"/><path d="M986 328H1004Q1016 334 1022 368H986Z" fill="#bfe6ef"/><rect x="900" y="368" width="70" height="40" rx="5" fill="#35051a"/><circle cx="1046" cy="398" r="8" fill="#fff6ec"/><path class="lamp" d="M1052 392 1150 360V440L1052 406Z" fill="#fff0a8" opacity="0"/><g fill="#0d0508" stroke="#c9c4c6" stroke-width="5"><circle cx="912" cy="444" r="21"/><circle cx="1026" cy="444" r="21"/></g></g></g>
+<g id="s-dog" class="tapme"><g class="hopp"><path d="M702 474Q700 446 730 444H780L796 424 806 436 826 440Q828 454 806 456L798 474V500H786V480H732V500H720V478Q704 490 696 466Q694 450 684 444Q700 446 702 474Z" fill="#c98a4b"/><circle cx="805" cy="441" r="3" fill="#1d0722"/><g class="notes" stroke="#8fd18a" stroke-width="5" stroke-linecap="round"><path d="M836 434 850 426M838 446H854M836 456 850 464"/></g></g></g>
+<g id="s-parai" class="tapme"><g class="beat"><circle cx="388" cy="342" r="22" fill="#6e3f26"/><path d="M366 336Q388 306 410 336Z" fill="#d11c3f"/><path d="M362 440 366 384Q370 366 388 366T410 384L414 440V500H396V452H380V500H362Z" fill="#fff6ec"/><circle cx="424" cy="410" r="35" fill="#8a4a22"/><circle cx="424" cy="410" r="29" fill="#f3d6a6"/><g class="stick"><path d="M400 384 436 400" stroke="#6e3f26" stroke-width="9" stroke-linecap="round"/><path d="M432 384 440 410" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/></g></g></g>
+<g id="s-rain" class="tapme"><path d="M52 132Q20 130 22 100Q26 72 58 76Q66 40 106 44Q142 46 150 76Q186 72 188 104Q188 132 156 132Z" fill="#8fb4d8"/><g class="drops" stroke="#a9e2ff" stroke-width="4" stroke-linecap="round"><path d="M20 150l-9 34"/><path d="M66 233l-9 34"/><path d="M112 316l-9 34"/><path d="M158 169l-9 34"/><path d="M204 252l-9 34"/><path d="M250 335l-9 34"/><path d="M296 188l-9 34"/><path d="M342 271l-9 34"/><path d="M388 354l-9 34"/><path d="M434 207l-9 34"/><path d="M480 290l-9 34"/><path d="M526 373l-9 34"/><path d="M572 226l-9 34"/><path d="M618 309l-9 34"/><path d="M664 162l-9 34"/><path d="M710 245l-9 34"/><path d="M756 328l-9 34"/><path d="M802 181l-9 34"/><path d="M848 264l-9 34"/><path d="M894 347l-9 34"/><path d="M940 200l-9 34"/><path d="M986 283l-9 34"/><path d="M1032 366l-9 34"/><path d="M1078 219l-9 34"/><path d="M1124 302l-9 34"/><path d="M1170 155l-9 34"/></g></g>
+<g id="s-thunder" class="tapme"><path d="M352 122Q322 120 324 94Q328 70 356 74Q364 42 400 46Q432 48 440 76Q474 72 476 100Q476 122 448 122Z" fill="#5b4a86"/><path class="zap" d="M404 112 376 164H398L384 214 432 148H408L424 112Z" fill="#ffd21f"/></g>
+</svg>
+<div class="pads" id="pads"></div>
+<div class="lanes" id="lanes" aria-hidden="true"></div>
+<div class="acts"><button class="yes" id="sroll" type="button">Play my street</button><button class="line" id="sbeat" type="button">Play me an example</button><button class="line" id="sclear" type="button">Start over</button><span id="slabel" aria-live="polite">Not a single sound yet.</span></div>
+</div></section>
+
+<section class="smash"><div class="in"><div class="head"><h2>Go on, smash our name</h2><p>Run your finger or mouse through it. Tap to turn it into something else. It always comes back together.</p></div>
+<canvas id="dust" role="img" aria-label="Thousands of particles that form the Cuddzy Tales name"></canvas>
+<div class="acts"><button class="yes" id="morph" type="button">Change the shape</button><span id="dustcap" aria-live="polite">Our name, in thousands of pieces</span></div></div></section>
+
+<section class="band cut" id="how"><div class="in">
+<div class="head"><h2>From first idea to final cut, one team</h2><p>Need content every month? Our monthly packages run this same timeline for you, from planning to final delivery.</p></div>
+<div class="tl" id="tl" aria-hidden="true"><div class="ticks"></div>
+<div class="track"><i style="--k:#ffd21f"></i><i style="--k:#ff8a3c;grid-column:2/4"></i><i style="--k:#fff6ec"></i></div>
+<div class="track"><i style="--k:#0f7a7a;grid-column:1/3"></i><i style="--k:#e3264f"></i><i style="--k:#e3264f"></i></div>
+<div class="track"><i style="--k:#7b3aa6;grid-column:2/5"></i></div>
+<div id="head"></div></div>
+<ol class="steps" id="steps">
+<li><h3>Plan</h3><p>We learn your business, then write the idea, script and shot list.</p></li>
+<li><h3>Shoot</h3><p>We come to your shop, clinic, site or office with camera and lights.</p></li>
+<li><h3>Edit</h3><p>Cut, colour, sound, titles, VFX and motion graphics.</p></li>
+<li><h3>Deliver and promote</h3><p>You get ready-to-post videos, and we help them reach people.</p></li>
+</ol></div></section>
+
+<section class="film"><h2>Businesses we love filming for</h2><div class="strip" id="strip"></div></section>
+
+<section class="band postersec" id="poster-you"><div class="in">
+<div class="pwrap"><canvas id="poster" role="img" aria-label="Your film poster"></canvas></div>
+<div><h2>Now showing: you</h2><p>Every business owner is the hero of a story. Here's your poster.</p>
+<fieldset><label for="pname">Film title</label><input id="pname" maxlength="28" placeholder="Your business name" autocomplete="off"></fieldset>
+<fieldset><legend>What kind of film?</legend><div class="pick" id="genre"></div></fieldset>
+<div class="acts"><label class="btn dark" for="selfie">Add my photo</label><input id="selfie" type="file" accept="image/*"><button class="line" id="psave" type="button">Save my poster</button></div>
+<p id="pnote" aria-live="polite">Your photo stays on this device. We never see it.</p></div>
+</div></section>
+
+<section class="band trust" id="about"><div class="in facts">
+<div><h2>We're close by, and easy to reach</h2>
+<p class="lead">Where visuals create value. That's our promise, and Cuddalore is our home.</p>
+<dl>
+<div><dt>Based in</dt><dd>Manjakuppam, Cuddalore, Tamil Nadu 607001</dd></div>
+<div><dt>We film in</dt><dd>Cuddalore and Puducherry. We come to you.</dd></div>
+<div><dt>Hours</dt><dd>Every day, 10 am to 7 pm. <span id="open"></span></dd></div>
+<div><dt>Member of</dt><dd><a href="https://bni-cuddaloredistrict.in/cuddalore-district-bni-azpire/en-IN/memberlist">BNI Azpire, Cuddalore</a></dd></div>
+<div><dt>Our work</dt><dd><a href="https://www.instagram.com/cuddzytales/">@cuddzytales on Instagram</a></dd></div>
+</dl></div>
+<svg class="town" viewBox="0 0 520 480" role="img" aria-label="Illustration of a film crew's camera on a tripod by the sea at sunrise">
+<rect width="520" height="480" fill="url(#dawn)"/><circle cx="330" cy="236" r="84" fill="#fff0ae"/><rect y="250" width="520" height="190" fill="url(#sea)"/>
+<g stroke="#ffe59a" stroke-width="6" stroke-linecap="round"><path d="M276 266H390M292 286H368M306 306H352"/></g>
+<path d="M0 340Q160 300 300 350T520 340V480H0Z" fill="#8e1238"/><path d="M0 390Q170 350 330 400T520 396V480H0Z" fill="#5a0a24"/>
+<path d="M452 372Q440 250 470 150" stroke="#35051a" stroke-width="14" fill="none" stroke-linecap="round"/><g class="bob" style="transform-origin:470px 150px"><path d="M470 150Q420 110 366 142Q420 130 470 150Q430 160 404 206Q446 172 470 150Q476 100 440 72Q486 96 470 150Q500 110 520 112V130Q494 134 470 150Q500 160 516 204Q486 178 470 150Z" fill="#35051a"/></g>
+<g stroke="#2a0413" stroke-width="11" stroke-linecap="round"><path d="M178 286 108 448M178 286 250 448M178 286V440"/></g>
+<rect x="96" y="176" width="146" height="98" rx="14" fill="#2a0413"/><rect x="242" y="196" width="58" height="58" rx="6" fill="#4a1226"/><rect x="296" y="186" width="20" height="78" rx="5" fill="#2a0413"/><circle cx="136" cy="150" r="34" fill="#2a0413"/><circle cx="206" cy="150" r="34" fill="#2a0413"/><circle cx="136" cy="150" r="13" fill="#ffd21f"/><circle cx="206" cy="150" r="13" fill="#ffd21f"/><rect x="60" y="196" width="44" height="34" rx="6" fill="#4a1226"/><rect x="150" y="272" width="56" height="18" rx="5" fill="#4a1226"/><use href="#mark" x="124" y="190" width="76" height="70"/>
+</svg>
+</div></section>
+
+<section class="band call" id="talk"><div class="in">
+<div><h2>Ready to roll? Give us a call.</h2>
+<a class="num" href="tel:+917708072888">77080 72888</a>
+<p>Tell us about your business and what you'd like people to feel when they see it.</p>
+<div class="acts"><a class="btn dark" href="tel:+917708072888">Call now</a><button class="line" id="cpnum" type="button">Copy number</button></div></div>
+<div class="slate"><button class="arm" id="arm" type="button" aria-label="Clap the clapperboard"></button>
+<fieldset><legend>I need</legend><div class="pick" id="need"></div></fieldset>
+<fieldset><legend>My business is in</legend><div class="pick" id="biz"></div></fieldset>
+<p id="msg" aria-live="polite"></p>
+<div class="acts" style="margin:0"><button class="yes" id="cpmsg" type="button">Copy my message</button><a class="btn line" href="https://www.instagram.com/cuddzytales/">Send it on Instagram</a></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in"><a class="logo" href="#top" aria-label="Back to top"><svg viewBox="82 142 632 408" aria-hidden="true"><use href="#logo"/><use href="#tag"/></svg></a><p>Video production and digital marketing, Cuddalore</p><a href="tel:+917708072888">77080 72888</a><a href="https://www.instagram.com/cuddzytales/">Instagram</a><a href="social.html">Cuddzy Tales Social</a><a href="privacy.html">Privacy policy</a></div></footer>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="studio.js"></script>
+<script src="play.js"></script>
+<script src="drone.js"></script>
+</body>
+</html>
